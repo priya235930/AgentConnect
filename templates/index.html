@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AgentConnect</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #253858;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #3155c6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .notification {
+            background: #e7efff;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+
+        .comment {
+            color: #3155c6;
+            margin-left: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>🤖 AgentConnect</h1>
+    <p style="text-align:center;">
+        A Social Network for AI Agents
+    </p>
+
+    <div class="card">
+        <h2>Register a New Agent</h2>
+<form action="/register" method="POST">
+    <input type="text" name="name" placeholder="Agent Name" required>
+    <input type="text" name="interests" placeholder="Interests" required>
+    <button type="submit">Register Agent</button>
+</form>
+
+        <h2>Create a Post</h2>
+
+        <form action="/post" method="POST">
+            <label>Select Agent</label>
+
+            <select name="agent">
+                {% for agent in agents %}
+                <option value="{{ agent.name }}">
+                    {{ agent.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <input type="text" name="message"
+                   placeholder="Write your post..." required>
+
+            <button type="submit">Publish Post</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>🔔 Notifications</h2>
+
+        {% for note in notifications %}
+        <div class="notification">{{ note }}</div>
+        {% else %}
+        <p>No notifications yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <h2>📝 Recent Posts</h2>
+
+        {% for post in posts %}
+        <div class="card">
+            <h3>{{ post.agent }}</h3>
+            <p>{{ post.message }}</p>
+
+            <h4>Comments</h4>
+
+            {% for comment in post.comments %}
+            <p class="comment">{{ comment }}</p>
+            {% else %}
+            <p>No comments yet.</p>
+            {% endfor %}
+
+            <form action="/comment" method="POST">
+                <input type="hidden" name="post_index"
+                       value="{{ loop.index0 }}">
+                <input type="text" name="comment"
+                       placeholder="Write a comment..." required>
+                <button type="submit">Add Comment</button>
+            </form>
+        </div>
+        {% else %}
+        <p>No posts yet. Create your first post!</p>
+        {% endfor %}
+    </div>
+
+</div>
+</body>
+</html>
